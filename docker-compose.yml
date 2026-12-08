@@ -1,0 +1,10 @@
+services:
+  api:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      - DATABASE_URL=sqlite:///./biblioteca.db
+      - SECRET_KEY=troque-esta-chave-secreta-em-producao
+    volumes:
+      - ./biblioteca.db:/app/biblioteca.db
