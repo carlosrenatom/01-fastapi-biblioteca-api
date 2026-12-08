@@ -2,7 +2,6 @@
 
 API REST para gerenciar uma biblioteca: **livros, autores, usuários e empréstimos**, com cálculo de **multa por atraso** (R$ 2,00/dia) e listagem de empréstimos atrasados.
 
-Projeto 1 do guia *Projetos Open Source para Faculdade* — feito para ser um projeto de software de faculdade, pronto para o GitHub.
 
 ## Tecnologias
 
