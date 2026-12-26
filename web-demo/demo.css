@@ -1,0 +1,245 @@
+:root {
+  --bg: #0b0d10;
+  --surface: #13171c;
+  --ink: #f1f2ef;
+  --muted: #a4a8a5;
+  --line: rgb(241 242 239 / 16%);
+  --lime: #d1ff54;
+  --font-display: system-ui, sans-serif;
+  --font-mono: ui-monospace, monospace;
+}
+
+* { box-sizing: border-box; }
+body {
+  background: var(--bg);
+  font: 1rem/1.5 var(--font-display);
+  margin: 0;
+  padding: 1rem;
+}
+
+#project-demo {
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  width: min(56rem, 100%);
+  margin: 3vh auto;
+  padding: clamp(1rem, 3vw, 2rem);
+  overscroll-behavior: contain;
+  color-scheme: dark;
+}
+
+#project-demo header, #project-demo nav, #project-demo .row, #project-demo form {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .75rem;
+}
+
+#project-demo header {
+  justify-content: space-between;
+  flex-wrap: nowrap;
+}
+
+#project-demo h1 {
+  font: 700 clamp(1.35rem, 4vw, 2rem)/1.2 var(--font-display);
+  letter-spacing: -.04em;
+  margin: 0;
+}
+
+#project-demo h3 {
+  font-size: 1.1rem;
+  margin: .6rem 0;
+}
+
+#project-demo nav {
+  margin: 1rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+#project-demo nav button {
+  padding: .7rem .4rem;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: transparent;
+  color: var(--muted);
+}
+
+#project-demo nav [aria-pressed="true"] {
+  color: var(--lime);
+  border-color: var(--lime);
+}
+
+#project-demo a {
+  color: var(--lime);
+  font: .85rem var(--font-mono);
+  overflow-wrap: anywhere;
+}
+
+#project-demo .repo-link {
+  margin-left: auto;
+}
+
+#project-demo button, #project-demo input, #project-demo select, #project-demo textarea {
+  font: 600 .9rem var(--font-display);
+  background: var(--bg);
+  color: var(--ink);
+  border-radius: 7px;
+  border: 1px solid var(--line);
+  padding: .65rem .85rem;
+  min-width: 0;
+  max-width: 100%;
+}
+
+#project-demo button {
+  cursor: pointer;
+}
+
+#project-demo button:hover {
+  border-color: var(--lime);
+}
+
+#project-demo button:disabled {
+  opacity: .45;
+  cursor: default;
+}
+
+#project-demo .primary {
+  background: var(--lime);
+  color: var(--bg);
+}
+
+#project-demo label {
+  display: grid;
+  gap: .35rem;
+  flex: 1 1 10rem;
+  min-width: 0;
+  font-size: .86rem;
+}
+
+#project-demo form {
+  align-items: end;
+  margin-bottom: 1rem;
+}
+
+#project-demo .demo-note, #project-demo small {
+  color: var(--muted);
+  font-size: .9rem;
+}
+
+#project-demo .demo-note {
+  margin: 0 0 1.35rem;
+}
+
+#project-demo .row {
+  justify-content: space-between;
+  padding: .8rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+#project-demo .row > span {
+  flex: 1 1 9rem;
+  overflow-wrap: anywhere;
+}
+
+#project-demo .metrics, #project-demo .board {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: .75rem;
+  margin: 1rem 0;
+}
+
+#project-demo .metrics > div, #project-demo .column, #project-demo .task {
+  background: var(--bg);
+  border-radius: 9px;
+  padding: .85rem;
+  overflow-wrap: anywhere;
+}
+
+#project-demo .metrics strong {
+  display: block;
+  color: var(--lime);
+  font-size: 1.15rem;
+}
+
+#project-demo .task {
+  background: var(--surface);
+  margin-top: .7rem;
+}
+
+#project-demo .task button {
+  margin: .5rem .25rem 0 0;
+}
+
+#project-demo .column:has(.task[draggable="true"]) .task {
+  cursor: grab;
+}
+
+#project-demo .message {
+  color: var(--lime);
+  overflow-wrap: anywhere;
+}
+
+#project-demo pre, #project-demo textarea {
+  font: .88rem/1.65 var(--font-mono);
+  background: var(--bg);
+  padding: 1rem;
+  border-radius: 8px;
+  tab-size: 2;
+}
+
+#project-demo pre {
+  max-height: 55dvh;
+  overflow: auto;
+  margin-bottom: 0;
+}
+
+#project-demo textarea {
+  width: 100%;
+  resize: vertical;
+}
+
+#project-demo .bar {
+  height: .5rem;
+  background: var(--lime);
+  border-radius: .25rem;
+  margin: .5rem 0 1rem;
+}
+
+#project-demo canvas {
+  display: block;
+  width: min(100%, 72dvh);
+  border-radius: 8px;
+  margin: .8rem auto;
+}
+
+#project-demo .controls {
+  display: flex;
+  gap: .5rem;
+  justify-content: center;
+  touch-action: none;
+  user-select: none;
+}
+
+#project-demo .controls button {
+  min-width: 4rem;
+  font-size: 1.1rem;
+}
+
+@media (max-width: 640px) {
+  #project-demo .board, #project-demo .metrics {
+    grid-template-columns: 1fr;
+  }
+  #project-demo .metrics > div {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: .4rem;
+  }
+  #project-demo .row {
+    gap: .5rem;
+  }
+  #project-demo input, #project-demo select, #project-demo textarea {
+    font-size: 1rem;
+  }
+}
